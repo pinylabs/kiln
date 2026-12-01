@@ -259,9 +259,10 @@
 					"excerpt": "Speckled white · 350 ml",
 					"featured_image": {
 						"$media": {
-							"url": "https://images.unsplash.com/photo-1536936812504-0e77dc3f0b40?w=1600&q=80&fm=jpg&fit=max",
+							"url": "https://raw.githubusercontent.com/pinylabs/kiln/413e52af4e1e34f0c9f8c7f97979fa9cb460d4b6/seed/media/piece-morning-mug-pair.jpg",
 							"alt": "Two white stoneware mugs",
-							"filename": "kiln-morning-mug-pair.jpg"
+							"filename": "piece-morning-mug-pair.jpg",
+							"libraryCaption": "Katja Vogt, Unsplash"
 						}
 					},
 					"content": [
@@ -342,9 +343,10 @@
 					"excerpt": "Set of two",
 					"featured_image": {
 						"$media": {
-							"url": "https://images.unsplash.com/photo-1530006498959-b7884e829a04?w=1600&q=80&fm=jpg&fit=max",
+							"url": "https://raw.githubusercontent.com/pinylabs/kiln/413e52af4e1e34f0c9f8c7f97979fa9cb460d4b6/seed/media/piece-rice-bowls.jpg",
 							"alt": "Two speckled bowls",
-							"filename": "kiln-rice-bowls.jpg"
+							"filename": "piece-rice-bowls.jpg",
+							"libraryCaption": "Tom Crew, Unsplash"
 						}
 					},
 					"content": [
@@ -425,9 +427,10 @@
 					"excerpt": "Porcelain slip",
 					"featured_image": {
 						"$media": {
-							"url": "https://images.unsplash.com/photo-1761830476467-0ff86dbcc75d?w=1600&q=80&fm=jpg&fit=max",
+							"url": "https://raw.githubusercontent.com/pinylabs/kiln/413e52af4e1e34f0c9f8c7f97979fa9cb460d4b6/seed/media/piece-plain-bowl.jpg",
 							"alt": "A plain white bowl",
-							"filename": "kiln-plain-bowl.jpg"
+							"filename": "piece-plain-bowl.jpg",
+							"libraryCaption": "Liu T. Corriveau, Unsplash"
 						}
 					},
 					"content": [
@@ -508,9 +511,10 @@
 					"excerpt": "Ash glaze",
 					"featured_image": {
 						"$media": {
-							"url": "https://images.unsplash.com/photo-1517430536-ef20313aea20?w=1600&q=80&fm=jpg&fit=max",
+							"url": "https://raw.githubusercontent.com/pinylabs/kiln/413e52af4e1e34f0c9f8c7f97979fa9cb460d4b6/seed/media/piece-moss-mug.jpg",
 							"alt": "A green mug held in two hands",
-							"filename": "kiln-moss-mug.jpg"
+							"filename": "piece-moss-mug.jpg",
+							"libraryCaption": "Odiseo Castrejon, Unsplash"
 						}
 					},
 					"content": [
@@ -577,9 +581,10 @@
 					"excerpt": "Set of four",
 					"featured_image": {
 						"$media": {
-							"url": "https://images.unsplash.com/photo-1525973779373-015bdf68e579?w=1600&q=80&fm=jpg&fit=max",
+							"url": "https://raw.githubusercontent.com/pinylabs/kiln/413e52af4e1e34f0c9f8c7f97979fa9cb460d4b6/seed/media/piece-pasta-bowls.jpg",
 							"alt": "Four white bowls",
-							"filename": "kiln-pasta-bowls.jpg"
+							"filename": "piece-pasta-bowls.jpg",
+							"libraryCaption": "Tom Crew, Unsplash"
 						}
 					},
 					"content": [
@@ -644,9 +649,10 @@
 					"excerpt": "Thirty-two pieces out of the kiln: morning mugs, moss mugs, and bowls for rice, pasta and everything in between.",
 					"featured_image": {
 						"$media": {
-							"url": "https://images.unsplash.com/photo-1609881583302-61548332039c?w=1600&q=80&fm=jpg&fit=max",
+							"url": "https://raw.githubusercontent.com/pinylabs/kiln/413e52af4e1e34f0c9f8c7f97979fa9cb460d4b6/seed/media/potter-at-the-wheel.jpg",
 							"alt": "A potter throwing a pot on the wheel",
-							"filename": "kiln-firing-14.jpg"
+							"filename": "potter-at-the-wheel.jpg",
+							"libraryCaption": "Earl Wilcox, Unsplash"
 						}
 					},
 					"content": [

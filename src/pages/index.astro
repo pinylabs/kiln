@@ -1,8 +1,25 @@
 ---
 // The preview home, from its accepted design. The full template is being built by the Pinies;
 // until then this page is the theme's home and the rest of the site is EmDash's own template.
+// Its photos are the repository's own: the pieces' and the studio's are the files the seed brings into the media
+// library, and the hero's first is in src/assets. Astro draws each as WebP at the widths its place needs; layout "none"
+// keeps Astro's responsive image styles off, so the arch, the cards and the band size their photos themselves.
+import { Image } from "astro:assets";
 import SiteFooter from "../components/SiteFooter.astro";
+import greyMug from "../assets/home/grey-mug-on-wood.jpg";
+import morningMugPair from "../../seed/media/piece-morning-mug-pair.jpg";
+import riceBowls from "../../seed/media/piece-rice-bowls.jpg";
+import plainBowl from "../../seed/media/piece-plain-bowl.jpg";
+import mossMug from "../../seed/media/piece-moss-mug.jpg";
+import pastaBowls from "../../seed/media/piece-pasta-bowls.jpg";
+import potter from "../../seed/media/potter-at-the-wheel.jpg";
 import "../styles/global.css";
+
+// The arch is a portrait frame that its landscape photos cover, so each is drawn wider than the frame.
+const arch = { widths: [800, 1200, 1600], sizes: "(max-width: 767px) 150vw, min(84vw, 1040px)", layout: "none" as const, loading: "eager" as const };
+// A photo that fills a box of the given width beside others; full width on a phone.
+const lazy = (widths: number[], width: number) =>
+	({ widths, sizes: `(max-width: 767px) 100vw, ${width}px`, layout: "none", loading: "lazy" }) as const;
 ---
 <!doctype html>
 <html lang="en">
@@ -25,20 +42,20 @@ import "../styles/global.css";
       <p class="rise mt-6 mb-7.5 max-w-measure text-intro text-neutral-600 dark:text-neutral-400" style="--i:1">Small batches of stoneware from one studio: mugs, bowls and plates for every day. Each piece is a little different, and the checkout is Stripe's own.</p>
       <a class="cta rise" style="--i:2" href="/products">See this firing →</a>
     </div>
-    <div class="arch aspect-4/5 max-md:-order-1 max-md:aspect-square"><img src="https://images.unsplash.com/photo-1495100497150-fe209c585f50?w=1600&q=75&auto=format&fit=crop" alt="A grey stoneware mug on a wooden table"><img src="https://images.unsplash.com/photo-1530006498959-b7884e829a04?w=1600&q=75&auto=format&fit=crop" alt="Two speckled bowls"><img src="https://images.unsplash.com/photo-1525973779373-015bdf68e579?w=1600&q=75&auto=format&fit=crop" alt="Four white bowls on white"><span class="absolute bottom-5.5 left-5.5 rounded-pill bg-neutral-50 px-3.5 py-2.5 text-caption dark:bg-neutral-900">Firing nº 14 · 32 pieces</span></div>
+    <div class="arch aspect-4/5 max-md:-order-1 max-md:aspect-square"><Image src={greyMug} alt="A grey stoneware mug on a wooden table" {...arch} /><Image src={riceBowls} alt="Two speckled bowls" {...arch} /><Image src={pastaBowls} alt="Four white bowls on white" {...arch} /><span class="absolute bottom-5.5 left-5.5 rounded-pill bg-neutral-50 px-3.5 py-2.5 text-caption dark:bg-neutral-900">Firing nº 14 · 32 pieces</span></div>
   </section>
   <section class="pt-6 pb-22">
     <div class="mb-7.5 flex items-end justify-between max-md:flex-col max-md:items-start max-md:gap-1.5"><h2 class="reveal font-serif text-display-xl leading-normal max-md:text-display-xs">This firing</h2><p class="reveal text-button text-neutral-600 dark:text-neutral-400">Prices in AUD. Paid on Stripe's checkout page.</p></div>
     <div class="grid grid-cols-12 gap-6 perspective-tilt max-md:grid-cols-1">
-      <a class="piece reveal col-span-5 max-md:col-auto" href="/products/morning-mug-pair"><div class="pic"><img style="view-transition-name: piece-cups" src="https://images.unsplash.com/photo-1536936812504-0e77dc3f0b40?w=1200&q=75&auto=format&fit=crop" alt="Two white stoneware mugs" loading="lazy"></div><div class="mt-3.5 flex items-baseline justify-between"><div><h3 class="font-serif text-title-sm">Morning mug, pair</h3><small class="mt-0.5 block text-caption text-neutral-600 dark:text-neutral-400">Speckled white · 350 ml</small></div><span class="buy">$68</span></div></a>
-      <a class="piece reveal col-span-7 max-md:col-auto" href="/products/rice-bowls"><div class="pic aspect-7/5"><img src="https://images.unsplash.com/photo-1530006498959-b7884e829a04?w=1600&q=75&auto=format&fit=crop" alt="Two speckled bowls" loading="lazy"></div><div class="mt-3.5 flex items-baseline justify-between"><div><h3 class="font-serif text-title-sm">Rice bowls</h3><small class="mt-0.5 block text-caption text-neutral-600 dark:text-neutral-400">Set of two</small></div><span class="buy">$54</span></div></a>
-      <a class="piece reveal col-span-4 max-md:col-auto" href="/products/plain-bowl"><div class="pic"><img src="https://images.unsplash.com/photo-1761830476467-0ff86dbcc75d?w=900&q=75&auto=format&fit=crop" alt="A plain white bowl" loading="lazy"></div><div class="mt-3.5 flex items-baseline justify-between"><div><h3 class="font-serif text-title-sm">Plain bowl</h3><small class="mt-0.5 block text-caption text-neutral-600 dark:text-neutral-400">Porcelain slip</small></div><span class="buy">$32</span></div></a>
-      <a class="piece reveal col-span-4 max-md:col-auto" href="/products/moss-mug"><div class="pic"><img src="https://images.unsplash.com/photo-1517430536-ef20313aea20?w=900&q=75&auto=format&fit=crop" alt="A green mug held in two hands" loading="lazy"></div><div class="mt-3.5 flex items-baseline justify-between"><div><h3 class="font-serif text-title-sm">Moss mug</h3><small class="mt-0.5 block text-caption text-neutral-600 dark:text-neutral-400">Ash glaze</small></div><span class="buy">$38</span></div></a>
-      <a class="piece reveal col-span-4 max-md:col-auto" href="/products/pasta-bowls"><div class="pic"><img src="https://images.unsplash.com/photo-1525973779373-015bdf68e579?w=900&q=75&auto=format&fit=crop" alt="Four white bowls" loading="lazy"></div><div class="mt-3.5 flex items-baseline justify-between"><div><h3 class="font-serif text-title-sm">Pasta bowls</h3><small class="mt-0.5 block text-caption text-neutral-600 dark:text-neutral-400">Set of four</small></div><span class="buy">$110</span></div></a>
+      <a class="piece reveal col-span-5 max-md:col-auto" href="/products/morning-mug-pair"><div class="pic"><Image style="view-transition-name: piece-cups" src={morningMugPair} alt="Two white stoneware mugs" {...lazy([600, 900, 1200], 470)} /></div><div class="mt-3.5 flex items-baseline justify-between"><div><h3 class="font-serif text-title-sm">Morning mug, pair</h3><small class="mt-0.5 block text-caption text-neutral-600 dark:text-neutral-400">Speckled white · 350 ml</small></div><span class="buy">$68</span></div></a>
+      <a class="piece reveal col-span-7 max-md:col-auto" href="/products/rice-bowls"><div class="pic aspect-7/5"><Image src={riceBowls} alt="Two speckled bowls" {...lazy([800, 1200, 1600], 670)} /></div><div class="mt-3.5 flex items-baseline justify-between"><div><h3 class="font-serif text-title-sm">Rice bowls</h3><small class="mt-0.5 block text-caption text-neutral-600 dark:text-neutral-400">Set of two</small></div><span class="buy">$54</span></div></a>
+      <a class="piece reveal col-span-4 max-md:col-auto" href="/products/plain-bowl"><div class="pic"><Image src={plainBowl} alt="A plain white bowl" {...lazy([450, 700, 900], 370)} /></div><div class="mt-3.5 flex items-baseline justify-between"><div><h3 class="font-serif text-title-sm">Plain bowl</h3><small class="mt-0.5 block text-caption text-neutral-600 dark:text-neutral-400">Porcelain slip</small></div><span class="buy">$32</span></div></a>
+      <a class="piece reveal col-span-4 max-md:col-auto" href="/products/moss-mug"><div class="pic"><Image src={mossMug} alt="A green mug held in two hands" {...lazy([450, 700, 900], 370)} /></div><div class="mt-3.5 flex items-baseline justify-between"><div><h3 class="font-serif text-title-sm">Moss mug</h3><small class="mt-0.5 block text-caption text-neutral-600 dark:text-neutral-400">Ash glaze</small></div><span class="buy">$38</span></div></a>
+      <a class="piece reveal col-span-4 max-md:col-auto" href="/products/pasta-bowls"><div class="pic"><Image src={pastaBowls} alt="Four white bowls" {...lazy([450, 700, 900], 370)} /></div><div class="mt-3.5 flex items-baseline justify-between"><div><h3 class="font-serif text-title-sm">Pasta bowls</h3><small class="mt-0.5 block text-caption text-neutral-600 dark:text-neutral-400">Set of four</small></div><span class="buy">$110</span></div></a>
     </div>
   </section>
 </main>
-<section class="bg-primary-600 text-primary-50 dark:bg-primary-400"><div class="wrap grid grid-cols-2 items-center gap-14 max-md:grid-cols-1 max-md:gap-6 max-md:px-0 max-md:pb-10"><div class="h-studio overflow-hidden max-md:h-studio-sm"><img class="zoom-in block size-full object-cover" src="https://images.unsplash.com/photo-1609881583302-61548332039c?w=1600&q=75&auto=format&fit=crop" alt="A potter throwing a pot on the wheel" loading="lazy"></div><div class="reveal max-md:px-4.5"><h2 class="font-serif text-display-lg leading-none tracking-normal max-md:text-title-xl">From one wheel, in small firings</h2><p class="mt-4.5 max-w-lede text-lede opacity-92">Every piece is thrown, trimmed and glazed by hand, then fired twice. When a firing sells out, the next one opens to the list.</p></div></div></section>
+<section class="bg-primary-600 text-primary-50 dark:bg-primary-400"><div class="wrap grid grid-cols-2 items-center gap-14 max-md:grid-cols-1 max-md:gap-6 max-md:px-0 max-md:pb-10"><div class="h-studio overflow-hidden max-md:h-studio-sm"><Image class="zoom-in block size-full object-cover" src={potter} alt="A potter throwing a pot on the wheel" {...lazy([600, 1000, 1600], 570)} /></div><div class="reveal max-md:px-4.5"><h2 class="font-serif text-display-lg leading-none tracking-normal max-md:text-title-xl">From one wheel, in small firings</h2><p class="mt-4.5 max-w-lede text-lede opacity-92">Every piece is thrown, trimmed and glazed by hand, then fired twice. When a firing sells out, the next one opens to the list.</p></div></div></section>
 <div class="py-14 text-center text-label text-neutral-600 dark:text-neutral-400"><b class="font-semibold text-neutral-800 dark:text-neutral-200">Checkout by Stripe.</b> Cards and wallets are taken on Stripe's own page; this site never sees them.</div>
 <SiteFooter />
 <script is:inline>

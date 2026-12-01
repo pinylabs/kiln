@@ -68,9 +68,7 @@ const categories = post.data.terms?.category ?? [];
 				{post.data.price && <span class="font-serif text-display-sm tracking-normal max-md:text-title-lg" {...post.edit.price}>{post.data.price}</span>}
 				{
 					post.data.payment_link && (
-						<a class="cta button" href={post.data.payment_link} {...post.edit.payment_link}>
-							Buy this piece →
-						</a>
+						<a class="cta button" href={post.data.payment_link} {...post.edit.payment_link}>Buy this piece →</a>
 					)
 				}
 			</div>
