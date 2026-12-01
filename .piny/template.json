@@ -4,5 +4,6 @@
   "line": "A potter's small firings, sold through Stripe's hosted checkout",
   "order": 50,
   "thumbnail": ".piny/thumbnail.webp",
-  "preview": ".piny/preview.webp"
+  "preview": ".piny/preview.webp",
+  "demo": "https://kiln.piny.cloud/"
 }
