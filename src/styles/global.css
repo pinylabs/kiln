@@ -196,12 +196,6 @@
   .widget-search__button {
     @apply cursor-pointer rounded-pill border-0 bg-neutral-800 px-4 py-2.25 text-label text-neutral-100 dark:bg-neutral-200 dark:text-neutral-950;
   }
-
-  /* The Pinies who made the site, standing in the footer. */
-  .pinies .face {
-    @apply -mr-2 size-13.5;
-    & svg { @apply size-full; }
-  }
 }
 
 /* Motion. Only transform and opacity move, so it stays on the compositor. Under prefers-reduced-motion everything
