@@ -17,9 +17,13 @@ import "../styles/global.css";
 
 // The arch is a portrait frame that its landscape photos cover, so each is drawn wider than the frame.
 const arch = { widths: [800, 1200, 1600], sizes: "(max-width: 767px) 150vw, min(84vw, 1040px)", layout: "none" as const, loading: "eager" as const };
-// A photo that fills a box of the given width beside others; full width on a phone.
-const lazy = (widths: number[], width: number) =>
-	({ widths, sizes: `(max-width: 767px) 100vw, ${width}px`, layout: "none", loading: "lazy" }) as const;
+// A photo that fills a box of the given width beside others; full width on a phone. A card's photo is cropped to
+// cover its 4:5 box, so a photo wider than that shape asks the browser for a source wider than the box by as much;
+// drawn at the box's width it would be stretched to the box's height and look soft.
+const lazy = (widths: number[], width: number, photo?: { width: number; height: number }) => {
+	const cover = photo ? Math.max(1, (photo.width / photo.height) * (5 / 4)) : 1;
+	return { widths, sizes: `(max-width: 767px) ${Math.ceil(100 * cover)}vw, ${Math.ceil(width * cover)}px`, layout: "none", loading: "lazy" } as const;
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -47,11 +51,11 @@ const lazy = (widths: number[], width: number) =>
   <section class="pt-6 pb-22">
     <div class="mb-7.5 flex items-end justify-between max-md:flex-col max-md:items-start max-md:gap-1.5"><h2 class="reveal font-serif text-display-xl leading-normal max-md:text-display-xs">This firing</h2><p class="reveal text-button text-neutral-600 dark:text-neutral-400">Prices in AUD. Paid on Stripe's checkout page.</p></div>
     <div class="grid grid-cols-12 gap-6 perspective-tilt max-md:grid-cols-1">
-      <a class="piece reveal col-span-5 max-md:col-auto" href="/products/morning-mug-pair"><div class="pic"><Image style="view-transition-name: piece-cups" src={morningMugPair} alt="Two white stoneware mugs" {...lazy([600, 900, 1200], 470)} /></div><div class="mt-3.5 flex items-baseline justify-between"><div><h3 class="font-serif text-title-sm">Morning mug, pair</h3><small class="mt-0.5 block text-caption text-neutral-600 dark:text-neutral-400">Speckled white · 350 ml</small></div><span class="buy">$68</span></div></a>
+      <a class="piece reveal col-span-5 max-md:col-auto" href="/products/morning-mug-pair"><div class="pic"><Image style="view-transition-name: piece-cups" src={morningMugPair} alt="Two white stoneware mugs" {...lazy([600, 900, 1200], 470, morningMugPair)} /></div><div class="mt-3.5 flex items-baseline justify-between"><div><h3 class="font-serif text-title-sm">Morning mug, pair</h3><small class="mt-0.5 block text-caption text-neutral-600 dark:text-neutral-400">Speckled white · 350 ml</small></div><span class="buy">$68</span></div></a>
       <a class="piece reveal col-span-7 max-md:col-auto" href="/products/rice-bowls"><div class="pic aspect-7/5"><Image src={riceBowls} alt="Two speckled bowls" {...lazy([800, 1200, 1600], 670)} /></div><div class="mt-3.5 flex items-baseline justify-between"><div><h3 class="font-serif text-title-sm">Rice bowls</h3><small class="mt-0.5 block text-caption text-neutral-600 dark:text-neutral-400">Set of two</small></div><span class="buy">$54</span></div></a>
-      <a class="piece reveal col-span-4 max-md:col-auto" href="/products/plain-bowl"><div class="pic"><Image src={plainBowl} alt="A plain white bowl" {...lazy([450, 700, 900], 370)} /></div><div class="mt-3.5 flex items-baseline justify-between"><div><h3 class="font-serif text-title-sm">Plain bowl</h3><small class="mt-0.5 block text-caption text-neutral-600 dark:text-neutral-400">Porcelain slip</small></div><span class="buy">$32</span></div></a>
-      <a class="piece reveal col-span-4 max-md:col-auto" href="/products/moss-mug"><div class="pic"><Image src={mossMug} alt="A green mug held in two hands" {...lazy([450, 700, 900], 370)} /></div><div class="mt-3.5 flex items-baseline justify-between"><div><h3 class="font-serif text-title-sm">Moss mug</h3><small class="mt-0.5 block text-caption text-neutral-600 dark:text-neutral-400">Ash glaze</small></div><span class="buy">$38</span></div></a>
-      <a class="piece reveal col-span-4 max-md:col-auto" href="/products/pasta-bowls"><div class="pic"><Image src={pastaBowls} alt="Four white bowls" {...lazy([450, 700, 900], 370)} /></div><div class="mt-3.5 flex items-baseline justify-between"><div><h3 class="font-serif text-title-sm">Pasta bowls</h3><small class="mt-0.5 block text-caption text-neutral-600 dark:text-neutral-400">Set of four</small></div><span class="buy">$110</span></div></a>
+      <a class="piece reveal col-span-4 max-md:col-auto" href="/products/plain-bowl"><div class="pic"><Image src={plainBowl} alt="A plain white bowl" {...lazy([450, 700, 900], 370, plainBowl)} /></div><div class="mt-3.5 flex items-baseline justify-between"><div><h3 class="font-serif text-title-sm">Plain bowl</h3><small class="mt-0.5 block text-caption text-neutral-600 dark:text-neutral-400">Porcelain slip</small></div><span class="buy">$32</span></div></a>
+      <a class="piece reveal col-span-4 max-md:col-auto" href="/products/moss-mug"><div class="pic"><Image src={mossMug} alt="A green mug held in two hands" {...lazy([450, 700, 900], 370, mossMug)} /></div><div class="mt-3.5 flex items-baseline justify-between"><div><h3 class="font-serif text-title-sm">Moss mug</h3><small class="mt-0.5 block text-caption text-neutral-600 dark:text-neutral-400">Ash glaze</small></div><span class="buy">$38</span></div></a>
+      <a class="piece reveal col-span-4 max-md:col-auto" href="/products/pasta-bowls"><div class="pic"><Image src={pastaBowls} alt="Four white bowls" {...lazy([450, 700, 900], 370, pastaBowls)} /></div><div class="mt-3.5 flex items-baseline justify-between"><div><h3 class="font-serif text-title-sm">Pasta bowls</h3><small class="mt-0.5 block text-caption text-neutral-600 dark:text-neutral-400">Set of four</small></div><span class="buy">$110</span></div></a>
     </div>
   </section>
 </main>
