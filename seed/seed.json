@@ -259,7 +259,7 @@
 					"excerpt": "Speckled white · 350 ml",
 					"featured_image": {
 						"$media": {
-							"url": "https://raw.githubusercontent.com/pinylabs/kiln/413e52af4e1e34f0c9f8c7f97979fa9cb460d4b6/seed/media/piece-morning-mug-pair.jpg",
+							"url": "https://raw.githubusercontent.com/pinylabs/kiln/78acad78b4f80c1b8ee29b27e6618c8c7f9188bb/seed/media/piece-morning-mug-pair.jpg",
 							"alt": "Two white stoneware mugs",
 							"filename": "piece-morning-mug-pair.jpg",
 							"libraryCaption": "Katja Vogt, Unsplash"
@@ -343,7 +343,7 @@
 					"excerpt": "Set of two",
 					"featured_image": {
 						"$media": {
-							"url": "https://raw.githubusercontent.com/pinylabs/kiln/413e52af4e1e34f0c9f8c7f97979fa9cb460d4b6/seed/media/piece-rice-bowls.jpg",
+							"url": "https://raw.githubusercontent.com/pinylabs/kiln/78acad78b4f80c1b8ee29b27e6618c8c7f9188bb/seed/media/piece-rice-bowls.jpg",
 							"alt": "Two speckled bowls",
 							"filename": "piece-rice-bowls.jpg",
 							"libraryCaption": "Tom Crew, Unsplash"
@@ -511,7 +511,7 @@
 					"excerpt": "Ash glaze",
 					"featured_image": {
 						"$media": {
-							"url": "https://raw.githubusercontent.com/pinylabs/kiln/413e52af4e1e34f0c9f8c7f97979fa9cb460d4b6/seed/media/piece-moss-mug.jpg",
+							"url": "https://raw.githubusercontent.com/pinylabs/kiln/78acad78b4f80c1b8ee29b27e6618c8c7f9188bb/seed/media/piece-moss-mug.jpg",
 							"alt": "A green mug held in two hands",
 							"filename": "piece-moss-mug.jpg",
 							"libraryCaption": "Odiseo Castrejon, Unsplash"
@@ -581,7 +581,7 @@
 					"excerpt": "Set of four",
 					"featured_image": {
 						"$media": {
-							"url": "https://raw.githubusercontent.com/pinylabs/kiln/413e52af4e1e34f0c9f8c7f97979fa9cb460d4b6/seed/media/piece-pasta-bowls.jpg",
+							"url": "https://raw.githubusercontent.com/pinylabs/kiln/78acad78b4f80c1b8ee29b27e6618c8c7f9188bb/seed/media/piece-pasta-bowls.jpg",
 							"alt": "Four white bowls",
 							"filename": "piece-pasta-bowls.jpg",
 							"libraryCaption": "Tom Crew, Unsplash"
@@ -649,7 +649,7 @@
 					"excerpt": "Thirty-two pieces out of the kiln: morning mugs, moss mugs, and bowls for rice, pasta and everything in between.",
 					"featured_image": {
 						"$media": {
-							"url": "https://raw.githubusercontent.com/pinylabs/kiln/413e52af4e1e34f0c9f8c7f97979fa9cb460d4b6/seed/media/potter-at-the-wheel.jpg",
+							"url": "https://raw.githubusercontent.com/pinylabs/kiln/78acad78b4f80c1b8ee29b27e6618c8c7f9188bb/seed/media/potter-at-the-wheel.jpg",
 							"alt": "A potter throwing a pot on the wheel",
 							"filename": "potter-at-the-wheel.jpg",
 							"libraryCaption": "Earl Wilcox, Unsplash"
