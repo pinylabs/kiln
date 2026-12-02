@@ -6,6 +6,12 @@ A warm EmDash shop for a potter's small firings, its pieces an EmDash collection
 
 The pieces, the studio's notes and the plain pages are EmDash content, seeded from `seed/seed.json` and edited in the admin or, with EmDash's Edit mode turned on, in place on the page itself: a piece's title, its line, its price, its photo and its description, a note's title, excerpt, photo and text, and a page's title and text. The preview home's words are still written into `src/pages/index.astro`, so Edit mode does not reach them yet.
 
+![Kiln's home page](.piny/preview.webp)
+
+## Demo
+
+The live demo: [kiln.piny.cloud](https://kiln.piny.cloud/).
+
 ## Start it
 
 - **In Piny:** pick it in the Templates tab.
