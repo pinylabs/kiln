@@ -47,7 +47,8 @@ const lazy = (widths: number[], width: number, photo?: { width: number; height: 
   <a class="font-serif text-title-md italic" href="/">Kiln</a>
   <nav class="flex items-center gap-7 text-label text-neutral-600 dark:text-neutral-400"><a class="max-md:hidden" href="/products">Pieces</a><a class="max-md:hidden" href="/about">The studio</a><a class="max-md:hidden" href="/care">Care</a></nav>
 </div></header>
-<main class="wrap">
+<main>
+<div class="wrap">
   <section class="grid grid-cols-2 items-center gap-14 pt-5 pb-20 max-md:grid-cols-1 max-md:gap-7 max-md:pt-2 max-md:pb-12">
     <div>
       <h1 class="rise font-serif text-display-3xl leading-hero max-md:text-display-xl" style="--i:0">Made by hand, <em class="text-primary-600 dark:text-primary-400">fired twice.</em></h1>
@@ -66,9 +67,10 @@ const lazy = (widths: number[], width: number, photo?: { width: number; height: 
       <a class="piece reveal col-span-4 max-md:col-auto" href="/products/pasta-bowls"><div class="pic"><Image src={pastaBowls} alt="Four white bowls" {...lazy([450, 700, 900], 370, pastaBowls)} /></div><div class="mt-3.5 flex items-baseline justify-between"><div><h3 class="font-serif text-title-sm">Pasta bowls</h3><small class="mt-0.5 block text-caption text-neutral-600 dark:text-neutral-400">Set of four</small></div><span class="buy">$110</span></div></a>
     </div>
   </section>
-</main>
-<section class="bg-primary-600 text-primary-50 dark:bg-primary-400"><div class="wrap grid grid-cols-2 items-center gap-14 max-md:grid-cols-1 max-md:gap-6 max-md:px-0 max-md:pb-10"><div class="h-studio overflow-hidden max-md:h-studio-sm"><Image class="zoom-in block size-full object-cover" src={potter} alt="A potter throwing a pot on the wheel" {...lazy([600, 1000, 1600], 570)} /></div><div class="reveal max-md:px-4.5"><h2 class="font-serif text-display-lg leading-none tracking-normal max-md:text-title-xl">From one wheel, in small firings</h2><p class="mt-4.5 max-w-lede text-lede opacity-92">Every piece is thrown, trimmed and glazed by hand, then fired twice. When a firing sells out, the next one opens to the list.</p></div></div></section>
+</div>
+<section class="bg-primary-600 text-primary-50 dark:bg-primary-400"><div class="wrap grid grid-cols-2 items-center gap-14 max-md:grid-cols-1 max-md:gap-6 max-md:px-0 max-md:pb-10"><div class="h-studio overflow-hidden max-md:h-studio-sm"><Image class="zoom-in block size-full object-cover" src={potter} alt="A potter throwing a pot on the wheel" {...lazy([600, 1000, 1600], 570)} /></div><div class="reveal max-md:px-4.5"><h2 class="font-serif text-display-lg leading-none tracking-normal max-md:text-title-xl">From one wheel, in small firings</h2><p class="mt-4.5 max-w-lede text-lede">Every piece is thrown, trimmed and glazed by hand, then fired twice. When a firing sells out, the next one opens to the list.</p></div></div></section>
 <div class="py-14 text-center text-label text-neutral-600 dark:text-neutral-400"><b class="font-semibold text-neutral-800 dark:text-neutral-200">Checkout by Stripe.</b> Cards and wallets are taken on Stripe's own page; this site never sees them.</div>
+</main>
 <SiteFooter />
 <script is:inline>
 // The pieces tilt toward the pointer, a few degrees, and settle back when it leaves.
