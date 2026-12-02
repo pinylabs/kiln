@@ -32,6 +32,13 @@ const lazy = (widths: number[], width: number, photo?: { width: number; height: 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kiln — stoneware made by hand</title>
+<meta name="description" content="A potter's small firings, sold through Stripe's hosted checkout">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kiln — stoneware made by hand">
+<meta property="og:description" content="A potter's small firings, sold through Stripe's hosted checkout">
+<meta property="og:image" content={new URL("/share.jpg", Astro.url).href}>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href={new URL("/", Astro.url).href}>
 <Font cssVariable="--font-instrument-serif" preload={[{ style: "normal" }]} />
 <Font cssVariable="--font-inter" />
 </head>
