@@ -2,7 +2,7 @@ import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import { d1, r2 } from "@emdash-cms/cloudflare";
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import emdash from "emdash/astro";
 
 // The home page draws the seed's photos through astro:assets. `compile` makes WebP at build time with Sharp for any
@@ -11,6 +11,36 @@ import emdash from "emdash/astro";
 // place needs. `cloudflare-binding`, the default, would resize them on the server, but its `/_image` route cannot
 // load the original on a site that Piny publishes, so every photo there would be broken.
 export default defineConfig({
+	// The fonts are the @fontsource files that the lockfile installs, served from the site itself through Astro's fonts
+	// option: no request to a font service, the first face preloaded, and fallbacks whose metrics match, so text does not move
+	// when a face arrives. Each family keeps its licence, the SIL Open Font License; see the README.
+	fonts: [
+		{
+			provider: fontProviders.local(),
+			name: "Instrument Serif",
+			cssVariable: "--font-instrument-serif",
+			fallbacks: ["serif"],
+			display: "swap",
+			options: {
+				variants: [
+					{ src: ["@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2"], weight: 400, style: "normal" },
+					{ src: ["@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2"], weight: 400, style: "italic" },
+				],
+			},
+		},
+		{
+			provider: fontProviders.local(),
+			name: "Inter",
+			cssVariable: "--font-inter",
+			fallbacks: ["sans-serif"],
+			display: "swap",
+			options: {
+				variants: [
+					{ src: ["@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"], weight: "400 600", style: "normal" },
+				],
+			},
+		},
+	],
 	output: "server",
 	adapter: cloudflare({ imageService: "compile" }),
 	image: {
