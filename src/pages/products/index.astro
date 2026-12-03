@@ -39,11 +39,11 @@ const productsWithTags = products.map((post) => ({
 			<p class="py-10 text-body text-neutral-600 dark:text-neutral-400">No pieces yet. The next firing opens soon.</p>
 		) : (
 			<ul class="grid grid-cols-3 gap-x-6 gap-y-10 perspective-tilt max-lg:grid-cols-2 max-md:grid-cols-1">
-				{productsWithTags.map(({ post, tags }) => (
+				{productsWithTags.map(({ post, tags }, index) => (
 					<li class="piece reveal hover-zoom">
 						<a class="block" href={`/products/${post.id}`}>
 							<div class="pic" {...post.edit.featured_image}>
-								{post.data.featured_image && <Image image={post.data.featured_image} />}
+								{post.data.featured_image && <Image image={post.data.featured_image} priority={index === 0} />}
 							</div>
 							<div class="mt-3.5 flex items-baseline justify-between gap-3">
 								<div>

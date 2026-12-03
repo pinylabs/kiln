@@ -63,11 +63,11 @@ const pieces = products?.entries ?? [];
 			<>
 				<h2 class="section-title">Pieces</h2>
 				<ul class="grid grid-cols-3 gap-x-6 gap-y-10 perspective-tilt max-lg:grid-cols-2 max-md:grid-cols-1">
-					{pieces.map((piece) => (
+					{pieces.map((piece, index) => (
 						<li class="piece reveal hover-zoom">
 							<a class="block" href={`/products/${piece.id}`}>
 								<div class="pic" {...piece.edit.featured_image}>
-									{piece.data.featured_image && <Image image={piece.data.featured_image} />}
+									{piece.data.featured_image && <Image image={piece.data.featured_image} priority={index === 0} />}
 								</div>
 								<div class="mt-3.5 flex items-baseline justify-between gap-3">
 									<div>
